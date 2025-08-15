@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Water - Conservación Elegante</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #3498db;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: #3498db;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.5s forwards;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #3498db;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid #3498db;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .question-card.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .question {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            color: #2c3e50;
+        }
+
+        .option:hover {
+            border-color: #3498db;
+            background: #f1f8ff;
+        }
+
+        .option.correct {
+            border-color: #27ae60;
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        .option.incorrect {
+            border-color: #e74c3c;
+            background: #fdf2f2;
+            color: #e74c3c;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #3498db;
+            border: 2px solid #3498db;
+        }
+
+        .btn-secondary:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Info Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .card-text {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+
+        /* Statistics */
+        .stats-container {
+            background: #34495e;
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #3498db;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .nav-menu { display: none; }
+            .options { gap: 0.5rem; }
+            .quiz-controls { flex-direction: column; align-items: center; }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Pure Water</a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#quiz">Evaluación</a></li>
+                <li><a href="#datos">Datos</a></li>
+                <li><a href="#soluciones">Soluciones</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Agua Pura</h1>
+            <p>La elegancia de la conservación del agua en cada gota</p>
+            <a href="#quiz" class="cta-button">Comenzar Evaluación</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Quiz Section -->
+            <section id="quiz" class="section">
+                <h2 class="section-title">Evaluación de Conocimientos</h2>
+                
+                <div class="quiz-section">
+                    <h3 class="quiz-title">Test de Conciencia Hídrica</h3>
+                    
+                    <div class="score-card">
+                        <div class="score-number" id="currentScore">0</div>
+                        <div>de 7 respuestas correctas</div>
+                    </div>
+
+                    <!-- Pregunta 1 -->
+                    <div class="question-card active" data-question="1">
+                        <div class="question">1. ¿Cuánta agua dulce del planeta está disponible para uso humano?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">3% del total</div>
+                            <div class="option" data-correct="false">1% del total</div>
+                            <div class="option" data-correct="true">0.007% del total</div>
+                            <div class="option" data-correct="false">5% del total</div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 2 -->
+                    <div class="question-card" data-question="2">
+                        <div class="question">2. ¿Cuál es el consumo promedio diario de agua por persona en países desarrollados?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">50-100 litros</div>
+                            <div class="option" data-correct="true">200-300 litros</div>
+                            <div class="option" data-correct="false">400-500 litros</div>
+                            <div class="option" data-correct="false">100-150 litros</div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 3 -->
+                    <div class="question-card" data-question="3">
+                        <div class="question">3. ¿Qué porcentaje del agua corporal perdemos diariamente que debe reponerse?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">1-2%</div>
+                            <div class="option" data-correct="false">5-6%</div>
+                            <div class="option" data-correct="true">2-3%</div>
+                            <div class="option" data-correct="false">8-10%</div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 4 -->
+                    <div class="question-card" data-question="4">
+                        <div class="question">4. ¿Cuál es la principal causa de contaminación del agua a nivel mundial?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">Residuos plásticos</div>
+                            <div class="option" data-correct="true">Aguas residuales no tratadas</div>
+                            <div class="option" data-correct="false">Derrames de petróleo</div>
+                            <div class="option" data-correct="false">Pesticidas agrícolas</div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 5 -->
+                    <div class="question-card" data-question="5">
+                        <div class="question">5. ¿Qué método de purificación elimina más contaminantes del agua?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">Filtración por carbón</div>
+                            <div class="option" data-correct="false">Ebullición</div>
+                            <div class="option" data-correct="true">Ósmosis inversa</div>
+                            <div class="option" data-correct="false">Cloración</div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 6 -->
+                    <div class="question-card" data-question="6">
+                        <div class="question">6. ¿En qué región del mundo es más crítica la escasez de agua?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">América del Norte</div>
+                            <div class="option" data-correct="true">África Subsahariana y Medio Oriente</div>
+                            <div class="option" data-correct="false">Europa Oriental</div>
+                            <div class="option" data-correct="false">Asia Oriental</div>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 7 -->
+                    <div class="question-card" data-question="7">
+                        <div class="question">7. ¿Cuál es la forma más eficiente de conservar agua en casa?</div>
+                        <div class="options">
+                            <div class="option" data-correct="false">Recolectar agua de lluvia</div>
+                            <div class="option" data-correct="true">Instalar dispositivos de bajo flujo</div>
+                            <div class="option" data-correct="false">Tomar duchas más cortas</div>
+                            <div class="option" data-correct="false">Reutilizar agua gris</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-controls">
+                        <button class="btn btn-primary" id="nextQuestion" style="display: none;">Siguiente</button>
+                        <button class="btn btn-secondary" id="restartQuiz" style="display: none;">Reiniciar</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Section -->
+            <section id="datos" class="section fade-in">
+                <h2 class="section-title">Datos Relevantes</h2>
+                
+                <div class="stats-container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">2.2B</span>
+                            <span class="stat-label">Sin acceso a agua potable</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">4.2B</span>
+                            <span class="stat-label">Sin saneamiento adecuado</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">297K</span>
+                            <span class="stat-label">Niños mueren anualmente</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">80%</span>
+                            <span class="stat-label">Aguas residuales sin tratar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <span class="card-icon">💧</span>
+                        <h3 class="card-title">Escasez Global</h3>
+                        <p class="card-text">La demanda de agua aumenta un 1% anualmente debido al crecimiento poblacional y el desarrollo económico.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-icon">🌡️</span>
+                        <h3 class="card-title">Cambio Climático</h3>
+                        <p class="card-text">Las temperaturas extremas alteran los patrones de precipitación, intensificando sequías e inundaciones.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-icon">🏭</span>
+                        <h3 class="card-title">Contaminación</h3>
+                        <p class="card-text">La industria y agricultura contaminan fuentes de agua dulce más rápido de lo que pueden regenerarse naturalmente.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Solutions Section -->
+            <section id="soluciones" class="section fade-in">
+                <h2 class="section-title">Soluciones Sostenibles</h2>
+                
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <span class="card-icon">🔬</span>
+                        <h3 class="card-title">Tecnología Avanzada</h3>
+                        <p class="card-text">Membranas de grafeno y nanotecnología para purificación de agua más eficiente y económica.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-icon">🌱</span>
+                        <h3 class="card-title">Agricultura Inteligente</h3>
+                        <p class="card-text">Sistemas de riego de precisión que reducen el consumo de agua hasta un 50% manteniendo la productividad.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-icon">🏗️</span>
+                        <h3 class="card-title">Infraestructura Verde</h3>
+                        <p class="card-text">Diseño urbano que integra la gestión del agua en jardines de lluvia, techos verdes y sistemas de infiltración.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-icon">♻️</span>
+                        <h3 class="card-title">Economía Circular</h3>
+                        <p class="card-text">Sistemas que tratan y reutilizan el agua residual, creando ciclos cerrados en industrias y ciudades.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-icon">📱</span>
+                        <h3 class="card-title">Monitoreo Digital</h3>
+                        <p class="card-text">IoT y sensores inteligentes para detectar fugas, optimizar distribución y monitorear calidad en tiempo real.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-icon">💡</span>
+                        <h3 class="card-title">Educación</h3>
+                        <p class="card-text">Programas de concienciación que promueven hábitos de conservación del agua en comunidades y escuelas.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <h3>Pure Water Initiative</h3>
+            <p>Comprometidos con la conservación elegante y sostenible del recurso más valioso de nuestro planeta.</p>
+            <p style="margin-top: 2rem; opacity: 0.7;">&copy; 2025 Pure Water. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz functionality
+        let currentQ = 1;
+        let totalScore = 0;
+        const totalQuestions = 7;
+
+        const questionCards = document.querySelectorAll('.question-card');
+        const nextBtn = document.getElementById('nextQuestion');
+        const restartBtn = document.getElementById('restartQuiz');
+        const scoreDisplay = document.getElementById('currentScore');
+
+        // Add click events to options
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const questionCard = this.closest('.question-card');
+                const options = questionCard.querySelectorAll('.option');
+                const isCorrect = this.dataset.correct === 'true';
+                
+                // Disable all options
+                options.forEach(opt => {
+                    opt.classList.add('disabled');
+                    opt.style.pointerEvents = 'none';
+                });
+                
+                // Mark correct/incorrect
+                if (isCorrect) {
+                    this.classList.add('correct');
+                    totalScore++;
+                    updateScore();
+                } else {
+                    this.classList.add('incorrect');
+                    // Highlight correct answer
+                    options.forEach(opt => {
+                        if (opt.dataset.correct === 'true') {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+                
+                // Show next button
+                setTimeout(() => {
+                    nextBtn.style.display = 'inline-block';
+                    if (currentQ === totalQuestions) {
+                        nextBtn.textContent = 'Ver Resultados';
+                    }
+                }, 800);
+            });
+        });
+
+        nextBtn.addEventListener('click', function() {
+            if (currentQ < totalQuestions) {
+                // Hide current question
+                document.querySelector(`[data-question="${currentQ}"]`).classList.remove('active');
+                
+                // Show next question
+                currentQ++;
+                setTimeout(() => {
+                    document.querySelector(`[data-question="${currentQ}"]`).classList.add('active');
+                }, 300);
+                
+                nextBtn.style.display = 'none';
+            } else {
+                showResults();
+            }
+        });
+
+        restartBtn.addEventListener('click', function() {
+            // Reset quiz
+            currentQ = 1;
+            totalScore = 0;
+            
+            // Reset all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect', 'disabled');
+                opt.style.pointerEvents = 'auto';
+            });
+            
+            // Hide all questions
+            questionCards.forEach(card => card.classList.remove('active'));
+            
+            // Show first question
+            document.querySelector('[data-question="1"]').classList.add('active');
+            
+            // Reset buttons
+            nextBtn.style.display = 'none';
+            restartBtn.style.display = 'none';
+            nextBtn.textContent = 'Siguiente';
+            
+            updateScore();
+        });
+
+        function updateScore() {
+            scoreDisplay.textContent = totalScore;
+        }
+
+        function showResults() {
+            const percentage = Math.round((totalScore / totalQuestions) * 100);
+            let message = '';
+            
+            if (percentage >= 85) {
+                message = '¡Excelente! Tienes un conocimiento profundo sobre conservación del agua.';
+            } else if (percentage >= 70) {
+                message = 'Muy bien. Tienes una base sólida de conocimientos hídricos.';
+            } else if (percentage >= 50) {
+                message = 'Buen intento. Hay oportunidades para aprender más sobre el agua.';
+            } else {
+                message = 'Te animamos a explorar más sobre la conservación del agua.';
+            }
+            
+            alert(`${message}\n\nPuntuación: ${totalScore}/${totalQuestions} (${percentage}%)`);
+            restartBtn.style.display = 'inline-block';
+            nextBtn.style.display = 'none';
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
